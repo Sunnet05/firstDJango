@@ -1,0 +1,465 @@
+
+/* =====================================================
+   My library: neon dark mode (ko'k + binafsha)
+   Bitta fayl, har bir qoida faqat bir marta yozilgan.
+   Tuzilishi:
+     1. Ranglar (tokenlar)
+     2. Umumiy qoidalar
+     3. Header
+     4. Tugmalar
+     5. Sahifa maketi
+     6. Kitoblar ro'yxati (home.html)
+     7. Kitob belgilari (home va bookDetail uchun umumiy)
+     8. Kitob sahifasi (bookDetail.html)
+     9. Formalar (bookCreate, bookEdit, bookDelete)
+    10. Mobil va harakat sozlamalari
+   ===================================================== */
+
+
+/* ===== 1. Ranglar ===== */
+
+:root {
+    --bg: #0a0817;
+    --surface: #120f26;
+    --border: #2c2559;
+    --text: #eae6ff;
+    --muted: #9a92c9;
+
+    --blue: #1fc8ff;       /* neon ko'k */
+    --violet: #a64dff;     /* neon binafsha */
+    --danger: #ff4d7a;     /* o'chirish */
+
+    --blue-glow: rgba(31, 200, 255, 0.45);
+    --violet-glow: rgba(166, 77, 255, 0.45);
+    --danger-glow: rgba(255, 77, 122, 0.45);
+    --neon-gradient: linear-gradient(90deg, #2f6bff, #a64dff);
+
+    color-scheme: dark;
+}
+
+
+/* ===== 2. Umumiy qoidalar ===== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(900px 400px at 85% -10%, rgba(166, 77, 255, 0.14), transparent 70%),
+        radial-gradient(700px 400px at 5% 0%, rgba(31, 200, 255, 0.10), transparent 70%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ===== 3. Header (base.html) ===== */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 0.9rem 2rem;
+    background: rgba(18, 15, 38, 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--violet);
+    box-shadow: 0 2px 22px var(--violet-glow);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.contLogo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo {
+    height: 44px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.titleOfApp {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--blue);
+    text-shadow: 0 0 12px var(--blue-glow), 0 0 28px var(--blue-glow);
+}
+
+.titleOfApp a:hover {
+    color: #fff;
+}
+
+.search-form {
+    flex: 1 1 260px;
+    max-width: 420px;
+}
+
+.search {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+@media (max-width: 640px) {
+    .search-form {
+        order: 3;
+        max-width: none;
+        flex-basis: 100%;
+    }
+}
+.search::placeholder {
+    color: var(--muted);
+}
+
+.search:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 1px var(--blue), 0 0 16px var(--blue-glow);
+}
+
+.contBtns {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+
+/* ===== 4. Tugmalar (hamma sahifada bir xil) ===== */
+
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1.3rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: none;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* Asosiy: ko'k -> binafsha gradient */
+.btn-primary {
+    background: var(--neon-gradient);
+    color: #fff;
+    box-shadow: 0 0 16px var(--violet-glow);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 26px var(--violet-glow), 0 0 12px var(--blue-glow);
+}
+
+/* Ikkinchi darajali: neon ko'k kontur */
+.btn-outline {
+    color: var(--blue);
+    border-color: var(--blue);
+    box-shadow: 0 0 10px rgba(31, 200, 255, 0.25);
+}
+
+.btn-outline:hover {
+    background: rgba(31, 200, 255, 0.12);
+    color: #fff;
+    box-shadow: 0 0 18px var(--blue-glow);
+}
+
+/* Xavfli amal: neon pushti-qizil */
+.btn-danger {
+    color: var(--danger);
+    border-color: var(--danger);
+    box-shadow: 0 0 10px rgba(255, 77, 122, 0.22);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 77, 122, 0.14);
+    color: #fff;
+    box-shadow: 0 0 18px var(--danger-glow);
+}
+
+
+/* ===== 5. Sahifa maketi ===== */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.page-narrow {
+    max-width: 640px;
+}
+
+.page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-title {
+    margin-bottom: 1.2rem;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.page-head .page-title {
+    margin-bottom: 0;
+}
+
+.page-count {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+
+/* ===== 6. Kitoblar ro'yxati (home.html) ===== */
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem 1.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+    border-color: var(--violet);
+    box-shadow: 0 0 20px var(--violet-glow);
+}
+
+.book-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.book-title a:hover {
+    color: var(--blue);
+    text-shadow: 0 0 10px var(--blue-glow);
+}
+
+.book-author {
+    color: var(--violet);
+    font-size: 0.95rem;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+}
+
+.empty a {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+
+/* ===== 7. Kitob belgilari (ro'yxat va kitob sahifasida umumiy) ===== */
+
+.book-pages,
+.book-category {
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+}
+
+.book-pages {
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.book-category {
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    box-shadow: 0 0 8px rgba(31, 200, 255, 0.2);
+}
+
+
+/* ===== 8. Kitob sahifasi (bookDetail.html) ===== */
+
+.book-detail {
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--violet);
+    border-radius: 16px;
+    box-shadow: 0 0 24px var(--violet-glow);
+}
+
+.detail-title {
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.detail-author {
+    margin-top: 0.3rem;
+    color: var(--violet);
+    font-size: 1.1rem;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.back-link {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.back-link:hover {
+    color: var(--blue);
+}
+
+
+/* ===== 9. Formalar (bookCreate, bookEdit, bookDelete) ===== */
+
+.form-card {
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.form-card p {
+    margin-bottom: 1rem;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.form-card input:not([type="submit"]):not([type="checkbox"]),
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-card input:not([type="submit"]):not([type="checkbox"]):focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 1px var(--violet), 0 0 14px var(--violet-glow);
+}
+
+.form-card .helptext {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.form-card .errorlist {
+    margin-bottom: 0.4rem;
+    list-style: none;
+    color: var(--danger);
+    font-size: 0.88rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.confirm-text {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+
+/* ===== 10. Mobil va harakat sozlamalari ===== */
+
+@media (max-width: 640px) {
+    header {
+        padding: 0.8rem 1rem;
+    }
+
+    .search {
+        order: 3;
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .book-detail {
+        padding: 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

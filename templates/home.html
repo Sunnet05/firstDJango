@@ -1,0 +1,46 @@
+{##}
+{#{% extends 'base.html' %}#}
+{##}
+{#{% block content %}#}
+{#    {% for book in object_list %}#}
+{#        <div class="book-entry">#}
+{#            <h2><a href="{% url 'bookDetail' book.pk %}">{{ book.title }}</a></h2>#}
+{#            <p>pages: {{ book.pages }}</p>#}
+{#        </div>#}
+{#    {% endfor %}#}
+{#{% endblock content %}#}
+
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="page">
+    <div class="page-head">
+        <h2 class="page-title">
+            {% if q %}Results for "{{ q }}"{% else %}My books{% endif %}
+        </h2>
+        <span class="page-count">{{ object_list|length }} total</span>
+    </div>
+
+    <div class="book-list">
+        {% for book in object_list %}
+            <article class="book-card">
+                <h3 class="book-title">
+                    <a href="{% url 'bookDetail' book.pk %}">{{ book.title }}</a>
+                </h3>
+                <p class="book-author">{{ book.authors|default:"Author not set" }}</p>
+                <div class="book-meta">
+                    <span class="book-pages">{{ book.pages }} pages</span>
+                    {% if book.categories %}
+                        <span class="book-category">{{ book.categories }}</span>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty">
+                No books yet. <a href="{% url 'bookCreate' %}">Add your first book</a>.
+            </p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock content %}
+

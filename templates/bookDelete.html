@@ -1,0 +1,26 @@
+{#{% extends 'base.html' %}#}
+{#{% block content %}#}
+{#    <h1>Delete Book Infos</h1>#}
+{#    <form action="" method="post">{% csrf_token %}#}
+{#        <p>Do you want to delete the {{ book.title }}?</p>#}
+{#        <input type="submit" value="delete">#}
+{#    </form>#}
+{##}
+{#{% endblock content %}#}
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="page page-narrow">
+    <h1 class="page-title">Delete book</h1>
+
+    <form class="form-card" action="" method="post">{% csrf_token %}
+        <p class="confirm-text">Do you want to delete "{{ book.title }}"?</p>
+        <div class="form-actions">
+            <input class="btn btn-danger" type="submit" value="Delete">
+            <a class="btn btn-outline" href="{% url 'bookDetail' book.pk %}">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock content %}

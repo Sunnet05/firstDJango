@@ -1,0 +1,56 @@
+{#{% load static %}#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#    <link rel="stylesheet" href="{% static 'styles/base.css' %}">#}
+{#</head>#}
+{#<body>#}
+{#<header>#}
+{#    <div class="contLogo">#}
+{#        <img class="logo" src="{% static 'libraryLogo.png' %}" alt="our ">#}
+{#        <h1 class="titleOfApp"><a href="{% url 'home' %}">My library</a></h1>#}
+{#    </div>#}
+{#    <input type="text" class="search" placeholder="search books ...">#}
+{##}
+{#   <div class="contBtns">#}
+{#        <a class="headBtns" href="{% url 'home' %}">statistics</a>#}
+{#       <a class="headBtn"  href="{% url 'bookCreate' %}"> add Book</a>#}
+{#   </div>#}
+{##}
+{#</header>#}
+{#{% block content %}#}
+{#{% endblock content %}#}
+{#</body>#}
+{#</html>#}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My library</title>
+    <link rel="stylesheet" href="{% static 'styles/base.css' %}">
+</head>
+<body>
+<header>
+    <div class="contLogo">
+        <img class="logo" src="{% static 'libraryLogo.png' %}" alt="My library logo">
+        <h1 class="titleOfApp"><a href="{% url 'home' %}">My library</a></h1>
+    </div>
+
+{#    <input type="text" class="search" placeholder="search books ...">#}
+    <form class="search-form" action="{% url 'home' %}" method="get">
+        <input type="search" name="q" class="search" placeholder="search books ..." value="{{ request.GET.q }}">
+    </form>
+    <div class="contBtns">
+        <a class="btn btn-primary" href="{% url 'bookCreate' %}">add Book</a>
+    </div>
+</header>
+
+{% block content %}
+{% endblock content %}
+</body>
+</html>

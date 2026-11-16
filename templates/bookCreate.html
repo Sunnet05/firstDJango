@@ -1,0 +1,24 @@
+{#{% extends 'base.html' %}#}
+{#{% block content %}#}
+{#	<h1>New book</h1>#}
+{#    <form action="" method="post">{% csrf_token %}#}
+{#        {{ form.as_p }}#}
+{#        <input type="submit" value="save">#}
+{#    </form>#}
+{#{% endblock content %}#}
+
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="page page-narrow">
+    <h1 class="page-title">New book</h1>
+
+    <form class="form-card" action="" method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <div class="form-actions">
+            <input class="btn btn-primary" type="submit" value="Save">
+            <a class="btn btn-outline" href="{% url 'home' %}">Cancel</a>
+        </div>
+    </form>
+</main>
+{% endblock content %}

@@ -1,0 +1,37 @@
+{#{% extends 'base.html' %}#}
+{#{% block content %}#}
+{#    <div class="book-entry">#}
+{#        <h1>{{ book.title }}</h1>#}
+{#        <h3>{{ book.authors }}</h3>#}
+{#        <p>{{ book.pages }}</p>#}
+{#    </div>#}
+{#    <p><a href="{% url 'bookEdit' book.pk %}">Edit Book Infos</a></p>#}
+{#    <p><a href="{% url 'bookDelete' book.pk %}">Delete Book</a></p>#}
+{#{% endblock content %}#}
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="page page-narrow">
+    <article class="book-detail">
+        <h1 class="detail-title">{{ book.title }}</h1>
+        <p class="detail-author">{{ book.authors|default:"Author not set" }}</p>
+
+        <div class="detail-meta">
+            <span class="book-pages">{{ book.pages }} pages</span>
+            {% if book.categories %}
+                <span class="book-category">{{ book.categories }}</span>
+            {% endif %}
+        </div>
+
+        <div class="detail-actions">
+            <a class="btn btn-outline" href="{% url 'bookEdit' book.pk %}">Edit book</a>
+            <a class="btn btn-danger" href="{% url 'bookDelete' book.pk %}">Delete book</a>
+        </div>
+    </article>
+
+    <a class="back-link" href="{% url 'home' %}">Back to all books</a>
+</main>
+{% endblock content %}
+
