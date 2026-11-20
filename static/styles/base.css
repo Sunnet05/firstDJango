@@ -325,6 +325,8 @@ header {
 
 /* ===== 8. Kitob sahifasi (bookDetail.html) ===== */
 
+/* ===== Kitob sahifasi (bookDetail.html) ===== */
+
 .book-detail {
     margin-bottom: 1.5rem;
     padding: 2rem;
@@ -332,6 +334,19 @@ header {
     border: 1px solid var(--violet);
     border-radius: 16px;
     box-shadow: 0 0 24px var(--violet-glow);
+}
+
+/* Rasm chapda, ma'lumot o'ngda */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    width: 100%;
+}
+
+.detail-cover {
+    box-shadow: 0 0 18px var(--violet-glow);
 }
 
 .detail-title {
@@ -351,6 +366,10 @@ header {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 1.2rem;
+}
+
+.detail-info .stars {
+    margin-top: 1rem;
 }
 
 .detail-actions {
@@ -462,4 +481,61 @@ header {
     * {
         transition: none !important;
     }
+}
+/* ===== Reyting yulduzlari ===== */
+
+.stars {
+    display: flex;
+    gap: 0.15rem;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.star {
+    color: #f7c948;
+    text-shadow: 0 0 8px rgba(247, 201, 72, 0.5);
+}
+
+.star-empty {
+    color: var(--border);
+    text-shadow: none;
+}
+/* ===== Reyting yulduzlari ===== */
+
+.stars {
+    display: flex;
+    gap: 0.15rem;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+
+
+/* ===== Kitob muqovasi (rasm) ===== */
+
+.book-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.book-cover img .book-image{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-cover-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.85rem;
 }

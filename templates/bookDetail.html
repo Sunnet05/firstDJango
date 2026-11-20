@@ -1,28 +1,36 @@
-{#{% extends 'base.html' %}#}
-{#{% block content %}#}
-{#    <div class="book-entry">#}
-{#        <h1>{{ book.title }}</h1>#}
-{#        <h3>{{ book.authors }}</h3>#}
-{#        <p>{{ book.pages }}</p>#}
-{#    </div>#}
-{#    <p><a href="{% url 'bookEdit' book.pk %}">Edit Book Infos</a></p>#}
-{#    <p><a href="{% url 'bookDelete' book.pk %}">Delete Book</a></p>#}
-{#{% endblock content %}#}
-
-
 {% extends 'base.html' %}
 
 {% block content %}
 <main class="page page-narrow">
     <article class="book-detail">
-        <h1 class="detail-title">{{ book.title }}</h1>
-        <p class="detail-author">{{ book.authors|default:"Author not set" }}</p>
+        <div class="detail-layout" style="display: flex; gap: 15px">
+            <div class="book-cover detail-cover">
+                {% if book.image %}
+                    <img style="width: 100%; height: 100%" src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% else %}
+                    <span class="book-cover-empty">No cover</span>
+                {% endif %}
+            </div>
 
-        <div class="detail-meta">
-            <span class="book-pages">{{ book.pages }} pages</span>
-            {% if book.categories %}
-                <span class="book-category">{{ book.categories }}</span>
-            {% endif %}
+            <div class="detail-info" style="display: flex;flex-direction: column; gap:15px">
+                <h1 class="detail-title">{{ book.title }}</h1>
+                <p class="detail-author">{{ book.authors|default:"Author not set" }}</p>
+
+                <div class="detail-meta"style="margin: 10px">
+                    <span class="book-pages">{{ book.pages }} pages</span>
+                    {% if book.categories %}
+                        <span class="book-category">{{ book.categories }}</span>
+                    {% endif %}
+                    {% if book.languages %}
+                        <span class="book-category">{{ book.languages }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="stars" aria-label="Rating: {{ book.ranking }} out of 5">
+                    {% for i in book.filled_stars %}<span class="star">★</span>{% endfor %}
+{#                    {% for i in book.empty_stars %}<span class="star star-empty">★</span>{% endfor %}#}
+                </div>
+            </div>
         </div>
 
         <div class="detail-actions">
@@ -34,4 +42,3 @@
     <a class="back-link" href="{% url 'home' %}">Back to all books</a>
 </main>
 {% endblock content %}
-

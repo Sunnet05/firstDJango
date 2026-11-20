@@ -12,7 +12,7 @@ from django.db.models import Q
 class bookCreateView(CreateView):
     model = Book
     template_name = 'bookCreate.html'
-    fields = ['title', 'pages','authors', 'categories']
+    fields = ['image','title', 'pages','authors', 'categories','languages', 'ranking']
 
 class bookListView(ListView):
     model = Book
@@ -39,7 +39,7 @@ class bookDetailView(DetailView):
 class bookUpdateView(UpdateView):
     model = Book
     template_name = 'bookEdit.html'
-    fields = ['title', 'pages', 'authors', 'categories']
+    fields = ['image','title', 'pages', 'authors', 'categories', 'languages','ranking']
 
 class bookDeleteView(DeleteView):
     model = Book

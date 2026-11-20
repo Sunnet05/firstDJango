@@ -12,8 +12,7 @@
 {% block content %}
 <main class="page page-narrow">
     <h1 class="page-title">New book</h1>
-
-    <form class="form-card" action="" method="post">{% csrf_token %}
+    <form class="form-card" method="post" enctype="multipart/form-data">{% csrf_token %}
         {{ form.as_p }}
         <div class="form-actions">
             <input class="btn btn-primary" type="submit" value="Save">

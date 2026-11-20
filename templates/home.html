@@ -24,6 +24,9 @@
     <div class="book-list">
         {% for book in object_list %}
             <article class="book-card">
+                {% if book.image %}
+                    <img style="width: 100%; height: 75%" src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% endif %}
                 <h3 class="book-title">
                     <a href="{% url 'bookDetail' book.pk %}">{{ book.title }}</a>
                 </h3>
@@ -33,6 +36,13 @@
                     {% if book.categories %}
                         <span class="book-category">{{ book.categories }}</span>
                     {% endif %}
+                    {% if book.languages %}
+                        <span class="book-category">{{ book.languages }}</span>
+                    {% endif %}
+                <div class="stars" aria-label="Rating: {{ book.ranking }} out of 5">
+                    {% for i in book.filled_stars %}<span class="star">★</span>{% endfor %}
+{#                    {% for i in book.empty_stars %}<span class="star star-empty">★</span>{% endfor %}#}
+                </div>
                 </div>
             </article>
         {% empty %}
