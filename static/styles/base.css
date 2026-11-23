@@ -107,7 +107,8 @@ header {
 
 .search-form {
     flex: 1 1 260px;
-    max-width: 420px;
+    max-width: 720px;
+
 }
 
 .search {
@@ -538,4 +539,17 @@ header {
     place-items: center;
     color: var(--muted);
     font-size: 0.85rem;
+}
+
+.rating_selection{
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: content-box;
 }

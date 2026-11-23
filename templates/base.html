@@ -1,29 +1,3 @@
-{#{% load static %}#}
-{#<!DOCTYPE html>#}
-{#<html lang="en">#}
-{#<head>#}
-{#    <meta charset="UTF-8">#}
-{#    <title>Title</title>#}
-{#    <link rel="stylesheet" href="{% static 'styles/base.css' %}">#}
-{#</head>#}
-{#<body>#}
-{#<header>#}
-{#    <div class="contLogo">#}
-{#        <img class="logo" src="{% static 'libraryLogo.png' %}" alt="our ">#}
-{#        <h1 class="titleOfApp"><a href="{% url 'home' %}">My library</a></h1>#}
-{#    </div>#}
-{#    <input type="text" class="search" placeholder="search books ...">#}
-{##}
-{#   <div class="contBtns">#}
-{#        <a class="headBtns" href="{% url 'home' %}">statistics</a>#}
-{#       <a class="headBtn"  href="{% url 'bookCreate' %}"> add Book</a>#}
-{#   </div>#}
-{##}
-{#</header>#}
-{#{% block content %}#}
-{#{% endblock content %}#}
-{#</body>#}
-{#</html>#}
 
 {% load static %}
 <!DOCTYPE html>
@@ -42,8 +16,27 @@
     </div>
 
 {#    <input type="text" class="search" placeholder="search books ...">#}
-    <form class="search-form" action="{% url 'home' %}" method="get">
+       <form style=' display: flex; gap: 15px; max-width: 800px' class="search-form" action="{% url 'home' %}" method="get">
+        <p style="display: flex; gap: 10px; align-items: center">
+            <label for="min_rank">from</label>
+            <select style="max-width: 100px; padding: 0.6rem 1rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px; font: inherit; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: content-box;" name="min_rank" id="min_rank">
+                <option value=1 {% if request.GET.min_rank == '1' %}selected{% endif %}>⭐</option>
+                <option value=2 {% if request.GET.min_rank == '2' %}selected{% endif %}>⭐⭐</option>
+                <option value=3 {% if request.GET.min_rank == '3' %}selected{% endif %}>⭐⭐⭐</option>
+                <option value=4 {% if request.GET.min_rank == '4' %}selected{% endif %}>⭐⭐⭐⭐</option>
+                <option value=5 {% if request.GET.min_rank == '5' %}selected{% endif %}>⭐⭐⭐⭐⭐</option>
+            </select>
+            <label for="max_rank">to</label>
+            <select style="max-width: 100px; padding: 0.6rem 1rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px; font: inherit; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: content-box;" name="max_rank" id="max_rank">
+                <option value=1 {% if request.GET.max_rank == '1' %}selected{% endif %}>⭐</option>
+                <option value=2 {% if request.GET.max_rank == '2' %}selected{% endif %}>⭐⭐</option>
+                <option value=3 {% if request.GET.max_rank == '3' %}selected{% endif %}>⭐⭐⭐</option>
+                <option value=4 {% if request.GET.max_rank == '4' %}selected{% endif %}>⭐⭐⭐⭐</option>
+                <option value=5 {% if request.GET.max_rank == '5' or not request.GET.max_rank %}selected{% endif %}>⭐⭐⭐⭐⭐</option>
+            </select>
+        </p>
         <input type="search" name="q" class="search" placeholder="search books ..." value="{{ request.GET.q }}">
+        <button class="btn btn-primary" type="submit">Search</button>
     </form>
     <div class="contBtns">
         <a class="btn btn-primary" href="{% url 'bookCreate' %}">add Book</a>

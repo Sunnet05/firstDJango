@@ -2,11 +2,8 @@ from django.shortcuts import render
 from django.views.generic.edit import CreateView,UpdateView,DeleteView
 from django.urls import reverse_lazy
 from django.views.generic import TemplateView, ListView, DetailView
-from .models import Book
+from .models import Book, Author
 from django.db.models import Q
-
-
-
 
 # Create your views here.
 class bookCreateView(CreateView):
@@ -21,15 +18,27 @@ class bookListView(ListView):
     def get_queryset(self):
         queryset = super().get_queryset()
         q = self.request.GET.get('q', '').strip()
+        min_rank = self.request.GET.get('min_rank', '')
+        max_rank = self.request.GET.get('max_rank', '')
         if q:
-            queryset = queryset.filter(
-                Q(title__icontains=q)
-            ).distinct()
-        return queryset
+            for word in q.split():
+                queryset = queryset.filter(
+                    Q(title__icontains=word) |
+                    Q(authors__first_name__icontains=word) |
+                    Q(authors__last_name__icontains=word) |
+                    Q(categories__icontains=word)
+                )
+                if min_rank:
+                    queryset = queryset.filter(ranking__gte=min_rank)
+                if max_rank:
+                    queryset = queryset.filter(ranking__lte=max_rank)
+        return queryset.distinct()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['q'] = self.request.GET.get('q', '').strip()
+        context['min_rank'] = self.request.GET.get('min_rank', '')
+        context['max_rank'] = self.request.GET.get('max_rank', '')
         return context
 
 class bookDetailView(DetailView):
