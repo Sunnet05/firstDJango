@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.views.generic.edit import CreateView,UpdateView,DeleteView
 from django.urls import reverse_lazy
 from django.views.generic import TemplateView, ListView, DetailView
-from .models import Book, Author
+from .models import Book
 from django.db.models import Q
 
 # Create your views here.
@@ -20,25 +20,28 @@ class bookListView(ListView):
         q = self.request.GET.get('q', '').strip()
         min_rank = self.request.GET.get('min_rank', '')
         max_rank = self.request.GET.get('max_rank', '')
+        language = self.request.GET.get('language', '')
         if q:
             for word in q.split():
                 queryset = queryset.filter(
                     Q(title__icontains=word) |
-                    Q(authors__first_name__icontains=word) |
-                    Q(authors__last_name__icontains=word) |
+                    Q(authors__icontains=word) |
                     Q(categories__icontains=word)
                 )
-                if min_rank:
-                    queryset = queryset.filter(ranking__gte=min_rank)
-                if max_rank:
-                    queryset = queryset.filter(ranking__lte=max_rank)
+        if min_rank:
+            queryset = queryset.filter(ranking__gte=min_rank)
+        if max_rank:
+            queryset = queryset.filter(ranking__lte=max_rank)
+        if language:
+            queryset = queryset.filter(languages__icontains=language)
         return queryset.distinct()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['q'] = self.request.GET.get('q', '').strip()
+        context['language'] = self.request.GET.get('language', '')
         context['min_rank'] = self.request.GET.get('min_rank', '')
         context['max_rank'] = self.request.GET.get('max_rank', '')
+        context['q'] = self.request.GET.get('q', '').strip()
         return context
 
 class bookDetailView(DetailView):

@@ -35,11 +35,26 @@
                 <option value=5 {% if request.GET.max_rank == '5' or not request.GET.max_rank %}selected{% endif %}>⭐⭐⭐⭐⭐</option>
             </select>
         </p>
+           <p style="display: flex; gap: 10px; align-items: center"><label for="language">language:</label>
+               <select style="max-width: 100px; padding: 0.6rem 1rem; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 999px; font: inherit; font-size: 0.95rem; transition: border-color 0.2s, box-shadow 0.2s; box-sizing: content-box;" name="language" id="language">
+                   <option value="Uzbek" {% if request.GET.language == 'Uzbek' %}selected{% endif %}>Uzbek</option>
+                   <option value="English" {% if request.GET.language == 'English' %}selected{% endif %}>English</option>
+                   <option value="Rus" {% if request.GET.language == 'Rus' %}selected{% endif %}>Rus</option>
+               </select>
+           </p>
         <input type="search" name="q" class="search" placeholder="search books ..." value="{{ request.GET.q }}">
         <button class="btn btn-primary" type="submit">Search</button>
     </form>
     <div class="contBtns">
         <a class="btn btn-primary" href="{% url 'bookCreate' %}">add Book</a>
+        {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post" style="display:inline">{% csrf_token %}
+                <button type="submit" class="btn btn-primary">Log out</button>
+            </form>
+        {% else %}
+        <a class="btn btn-primary" href="{% url 'login' %}">Login</a>
+            <a class='btn btn-primary' href="{% url 'signup' %}">Sign up</a>
+        {% endif %}
     </div>
 </header>
 
