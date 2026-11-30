@@ -32,11 +32,12 @@
                 </div>
             </div>
         </div>
-
+        {% if user.is_superuser %}
         <div class="detail-actions">
             <a class="btn btn-outline" href="{% url 'bookEdit' book.pk %}">Edit book</a>
             <a class="btn btn-danger" href="{% url 'bookDelete' book.pk %}">Delete book</a>
         </div>
+        {% endif %}
     </article>
 
     <a class="back-link" href="{% url 'home' %}">Back to all books</a>

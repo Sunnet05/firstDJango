@@ -46,7 +46,9 @@
         <button class="btn btn-primary" type="submit">Search</button>
     </form>
     <div class="contBtns">
+        {% if user.is_superuser %}
         <a class="btn btn-primary" href="{% url 'bookCreate' %}">add Book</a>
+        {% endif %}
         {% if user.is_authenticated %}
             <form action="{% url 'logout' %}" method="post" style="display:inline">{% csrf_token %}
                 <button type="submit" class="btn btn-primary">Log out</button>
