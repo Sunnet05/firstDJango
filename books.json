@@ -1,0 +1,145 @@
+[
+{
+  "model": "library.book",
+  "pk": 1,
+  "fields": {
+    "image": "",
+    "title": "Atomic Habits",
+    "pages": 320,
+    "languages": "English",
+    "categories": "Self-help",
+    "authors": "James Clear",
+    "ranking": 5
+  }
+},
+{
+  "model": "library.book",
+  "pk": 2,
+  "fields": {
+    "image": "",
+    "title": "O'tkan kunlar",
+    "pages": 400,
+    "languages": "Uzbek",
+    "categories": "Roman",
+    "authors": "Abdulla Qodiriy",
+    "ranking": 5
+  }
+},
+{
+  "model": "library.book",
+  "pk": 3,
+  "fields": {
+    "image": "",
+    "title": "1984",
+    "pages": 328,
+    "languages": "English",
+    "categories": "Dystopia",
+    "authors": "George Orwell",
+    "ranking": 5
+  }
+},
+{
+  "model": "library.book",
+  "pk": 4,
+  "fields": {
+    "image": "",
+    "title": "Clean Code",
+    "pages": 464,
+    "languages": "English",
+    "categories": "Programming",
+    "authors": "Robert C. Martin",
+    "ranking": 4
+  }
+},
+{
+  "model": "library.book",
+  "pk": 5,
+  "fields": {
+    "image": "",
+    "title": "Dune",
+    "pages": 612,
+    "languages": "English",
+    "categories": "Sci-Fi",
+    "authors": "Frank Herbert",
+    "ranking": 4
+  }
+},
+{
+  "model": "library.book",
+  "pk": 6,
+  "fields": {
+    "image": "",
+    "title": "The Alchemist",
+    "pages": 208,
+    "languages": "English",
+    "categories": "Fiction",
+    "authors": "Paulo Coelho",
+    "ranking": 4
+  }
+},
+{
+  "model": "library.book",
+  "pk": 7,
+  "fields": {
+    "image": "",
+    "title": "The Great Gatsby",
+    "pages": 180,
+    "languages": "English",
+    "categories": "Classic",
+    "authors": "F. Scott Fitzgerald",
+    "ranking": 3
+  }
+},
+{
+  "model": "library.book",
+  "pk": 8,
+  "fields": {
+    "image": "",
+    "title": "Moby Dick",
+    "pages": 635,
+    "languages": "English",
+    "categories": "Adventure",
+    "authors": "Herman Melville",
+    "ranking": 3
+  }
+},
+{
+  "model": "library.book",
+  "pk": 9,
+  "fields": {
+    "image": "",
+    "title": "Twilight",
+    "pages": 498,
+    "languages": "English",
+    "categories": "Fantasy",
+    "authors": "Stephenie Meyer",
+    "ranking": 2
+  }
+},
+{
+  "model": "library.book",
+  "pk": 10,
+  "fields": {
+    "image": "",
+    "title": "Random Self-Help Book",
+    "pages": 150,
+    "languages": "English",
+    "categories": "Self-help",
+    "authors": "asad",
+    "ranking": 1
+  }
+},
+{
+  "model": "library.book",
+  "pk": 11,
+  "fields": {
+    "image": "",
+    "title": "1984",
+    "pages": 239,
+    "languages": "Rus",
+    "categories": "Distopia",
+    "authors": "GeorgeOwerel",
+    "ranking": 4
+  }
+}
+]
